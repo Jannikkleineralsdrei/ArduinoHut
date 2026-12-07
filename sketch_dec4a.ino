@@ -5,7 +5,7 @@ int ZeitLeucht = 500;  //In Millisekunden
 int ZeitAus = 100;
 int RandomBegrenzung = 500;
 int delayRandom =10;
-int PinLOW = 2;
+int PinLOW = A7;
 int PinHIGH = 5;
 int delayFehler=50;
 
