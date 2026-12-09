@@ -5,9 +5,11 @@ int ZeitLeucht = 500;  //In Millisekunden
 int ZeitAus = 100;
 int RandomBegrenzung = 500;
 int delayRandom =50;
-int PinLOW = A7;
+int PinLOW1 = A7; 
+int PinLOW2 = A9; //Den hier überprüfen
 int PinHIGH = A5;
 int delayFehler=50;
+int delayParty=100;
 int PinRot1 = 12;
 int PinGruen1 = 11;
 int PinRot2 = 9;
@@ -17,13 +19,15 @@ int PinGruen2 = 7;
 void setup() {
   pinMode(PinRot, OUTPUT);
   pinMode(PinGruen, OUTPUT);
-  pinMode(PinLOW, INPUT);
+  pinMode(PinLOW1, INPUT);
   pinMode(PinHIGH, OUTPUT);
+  //Initialisierung von PinHIGH für mögliche Schalter Abfrage 
+  analogWrite(PinHIGH, HIGH);
   Serial.begin(9600);
 }
 
 //Test und veraltete Funktionen /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-void Fehler(){
+void FehlerAlt(){
 int randNummer=random(RandomBegrenzung);
 for(int i=0;i<RandomBegrenzung;i++)
 
@@ -75,14 +79,13 @@ for(int i=0;i<RandomBegrenzung;i++)
 void Fehler(){
 int randNummer=random(RandomBegrenzung);
 for(int i=0;i<RandomBegrenzung;i++)
-
   if(i==randNummer)
   {
     digitalWrite(PinGruen,LOW);
     analogWrite(PinHIGH, HIGH);
-    while (analogRead(PinLOW) != false)
+    while (analogRead(PinLOW1) != false)
     {
-    Serial.println(PinLOW);
+    Serial.println(PinLOW1);
     digitalWrite(PinRot,HIGH);
     delay(delayFehler);
     digitalWrite(PinRot,LOW);
@@ -101,7 +104,7 @@ void Party(){
   int LichteGruen[2] ={PinGruen1, PinGruen2};
   int m = 0;
 
-  while(analogRead(PinLOW) != false)
+  while(analogRead(PinLOW1) != false)
   {
     for(int i = 0; i < 4; i++)
     {
@@ -123,8 +126,21 @@ void Party(){
 
 
 void loop(){
-  //Blinken();
-  Fehler();
-  Party();
+// Grünes Leuchten als Standardcase 
+while ((analogRead(PinLOW1) != false) || (analogRead(PinLOW2) != false) )
+{
+  digitalWrite(PinGruen,HIGH);
+  delay(ZeitLeucht);
 
+  digitalWrite(PinGruen,LOW);
+  delay(ZeitAus);
+}
+if (analogRead(PinLOW1) != false)
+{
+  Fehler();
+}
+if (conditionanalogRead(PinLOW2) != false)
+{
+  Party();
+}
 }
