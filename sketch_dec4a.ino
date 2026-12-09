@@ -37,7 +37,7 @@ for(int i=0;i<RandomBegrenzung;i++)
     analogWrite(PinHIGH, HIGH);
     while (analogRead(PinLOW) != false)
     {
-    Serial.println(PinLOW);
+    Serial.println(PinLOW1);
     digitalWrite(PinRot,HIGH);
     delay(delayFehler);
     digitalWrite(PinRot,LOW);
@@ -53,7 +53,7 @@ for(int i=0;i<RandomBegrenzung;i++)
 //Taster Test Funktion
 // Hat zumindest von der Ausgabe her funktioniert, aber falsche Werte ausgegeben denke das Potential wird nicht vernünftig gehalten mit dme Mini Widerstand da 
  void TasterTest (){
-  if (analogRead(PinLOW) == 0) {
+  if (analogRead(PinLOW1) == 0) { //Erweitern theoretisch auf den 2 Pin für Testen könnte man mit übergeben machen oder einfach händischndern 
     Serial.println("Taster gedrueckt");
   } else {
     Serial.println("Taster nicht gedrueckt");
@@ -104,7 +104,7 @@ void Party(){
   int LichteGruen[2] ={PinGruen1, PinGruen2};
   int m = 0;
 
-  while(analogRead(PinLOW1) != false)
+  while(analogRead(PinLOW2) != false) //Den hier habe ich auf Pin2 gändert um einheitlich zu halten wie aktiviert/deaktiviert wird
   {
     for(int i = 0; i < 4; i++)
     {
@@ -127,7 +127,7 @@ void Party(){
 
 void loop(){
 // Grünes Leuchten als Standardcase 
-while ((analogRead(PinLOW1) != false) || (analogRead(PinLOW2) != false) )
+while ((analogRead(PinLOW1) != false) && (analogRead(PinLOW2) != false) )
 {
   digitalWrite(PinGruen,HIGH);
   delay(ZeitLeucht);
@@ -139,7 +139,7 @@ if (analogRead(PinLOW1) != false)
 {
   Fehler();
 }
-if (conditionanalogRead(PinLOW2) != false)
+if (analogRead(PinLOW2) != false)
 {
   Party();
 }
